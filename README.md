@@ -7,7 +7,7 @@ These submission files serve as **evidence of implementation** during the anonym
 
 ```
 submission/
-├── dependency_sequence_generation_modules/
+├── dependency_extractor/
 │   └── scripts/
 │       ├── campaign.py                                    # implements propery-guided fuzzing
 │       └── dependency_extracting_sequence_generator.py    # implements dependency extractor module
