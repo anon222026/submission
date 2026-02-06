@@ -1,0 +1,607 @@
+{
+  "global_settings": {
+    "kleene_max_messages": 2,
+    "random_seed": 42,
+    "description": "Security properties for DSL-based fuzzing generation"
+  },
+  "properties": [
+    {
+      "name": "CHECK_SSRF",
+      "property_id": "CHECK_SSRF",
+      "description": "Test SSRF (Server-Side Request Forgery) vulnerability by injecting callback URLs",
+      "enabled": true,
+      "re_definitions": {
+        "RE_VAR_1": {
+          "type": "ANY_MESSAGE"
+        },
+        "RE_VAR_2": {
+          "type": "VALID_ACCESS_SEQ",
+          "target_msg_name": "RE_VAR_1"
+        },
+        "RE_VAR_3": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_1",
+          "msg_sender": {
+            "type": "VALID_MSG_SENDER"
+          },
+          "msg_attr": {
+            "type": "CHECK_SSRF"
+          },
+          "access_seq_reference": "RE_VAR_2"
+        }
+      },
+      "pattern": "RE_VAR_2; RE_VAR_3"
+    },
+    {
+      "name": "CHECK_XSS",
+      "property_id": "CHECK_XSS",
+      "description": "Test XSS (Cross-Site Scripting) vulnerability by injecting script payloads",
+      "enabled": true,
+      "re_definitions": {
+        "RE_VAR_1": {
+          "type": "ANY_MESSAGE"
+        },
+        "RE_VAR_2": {
+          "type": "VALID_ACCESS_SEQ",
+          "target_msg_name": "RE_VAR_1"
+        },
+        "RE_VAR_3": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_1",
+          "msg_sender": {
+            "type": "VALID_MSG_SENDER"
+          },
+          "msg_attr": {
+            "type": "CHECK_XSS"
+          },
+          "access_seq_reference": "RE_VAR_2"
+        }
+      },
+      "pattern": "RE_VAR_2; RE_VAR_3"
+    },
+    {
+      "name": "SQLI_GET",
+      "property_id": "SQLI_GET",
+      "description": "Test SQL Injection vulnerability by injecting SQL payloads",
+      "enabled": true,
+      "re_definitions": {
+        "RE_VAR_1": {
+          "type": "ANY_MESSAGE",
+          "method": "GET"
+        },
+        "RE_VAR_2": {
+          "type": "VALID_ACCESS_SEQ",
+          "target_msg_name": "RE_VAR_1"
+        },
+        "RE_VAR_3": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_1",
+          "msg_sender": {
+            "type": "VALID_MSG_SENDER"
+          },
+          "msg_attr": {
+            "type": "CHECK_SQLI"
+          },
+          "access_seq_reference": "RE_VAR_2"
+        },
+        "RE_VAR_4": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_1",
+          "msg_sender": {
+            "type": "VALID_MSG_SENDER"
+          },
+          "access_seq_reference": "RE_VAR_2"
+        },
+        "RE_VAR_5": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_1",
+          "msg_sender": {
+            "type": "VALID_MSG_SENDER"
+          },
+          "access_seq_reference": "RE_VAR_2"
+        }
+      },
+      "pattern": "RE_VAR_2; RE_VAR_3; RE_VAR_4; RE_VAR_5"
+    },
+    {
+      "name": "SQLI_POST",
+      "property_id": "SQLI_POST",
+      "description": "Test SQL Injection vulnerability by injecting SQL payloads",
+      "enabled": true,
+      "re_definitions": {
+        "RE_VAR_1": {
+          "type": "ANY_MESSAGE",
+          "method": "POST"
+        },
+        "RE_VAR_2": {
+          "type": "VALID_ACCESS_SEQ",
+          "target_msg_name": "RE_VAR_1"
+        },
+        "RE_VAR_3": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_1",
+          "msg_sender": {
+            "type": "VALID_MSG_SENDER"
+          },
+          "msg_attr": {
+            "type": "CHECK_SQLI"
+          },
+          "access_seq_reference": "RE_VAR_2"
+        }
+      },
+      "pattern": "RE_VAR_2; RE_VAR_3"
+    },
+    {
+      "name": "SQLI_PUT",
+      "property_id": "SQLI_PUT",
+      "description": "Test SQL Injection vulnerability by injecting SQL payloads",
+      "enabled": true,
+      "re_definitions": {
+        "RE_VAR_1": {
+          "type": "ANY_MESSAGE",
+          "method": "PUT"
+        },
+        "RE_VAR_2": {
+          "type": "VALID_ACCESS_SEQ",
+          "target_msg_name": "RE_VAR_1"
+        },
+        "RE_VAR_3": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_1",
+          "msg_sender": {
+            "type": "VALID_MSG_SENDER"
+          },
+          "msg_attr": {
+            "type": "CHECK_SQLI"
+          },
+          "access_seq_reference": "RE_VAR_2"
+        }
+      },
+      "pattern": "RE_VAR_2; RE_VAR_3"
+    },
+    {
+      "name": "SQLI_DELETE",
+      "property_id": "SQLI_DELETE",
+      "description": "Test SQL Injection vulnerability by injecting SQL payloads",
+      "enabled": true,
+      "re_definitions": {
+        "RE_VAR_1": {
+          "type": "ANY_MESSAGE",
+          "method": "DELETE"
+        },
+        "RE_VAR_2": {
+          "type": "VALID_ACCESS_SEQ",
+          "target_msg_name": "RE_VAR_1"
+        },
+        "RE_VAR_3": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_1",
+          "msg_sender": {
+            "type": "VALID_MSG_SENDER"
+          },
+          "msg_attr": {
+            "type": "CHECK_SQLI"
+          },
+          "access_seq_reference": "RE_VAR_2"
+        }
+      },
+      "pattern": "RE_VAR_2; RE_VAR_3"
+    },
+    {
+      "name": "CHECK_COMMAND_INJECTION",
+      "property_id": "CHECK_COMMAND_INJECTION",
+      "description": "Test Command Injection vulnerability by injecting shell commands",
+      "enabled": true,
+      "re_definitions": {
+        "RE_VAR_1": {
+          "type": "ANY_MESSAGE"
+        },
+        "RE_VAR_2": {
+          "type": "VALID_ACCESS_SEQ",
+          "target_msg_name": "RE_VAR_1"
+        },
+        "RE_VAR_3": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_1",
+          "msg_sender": {
+            "type": "VALID_MSG_SENDER"
+          },
+          "msg_attr": {
+            "type": "CHECK_COMMAND_INJECTION"
+          },
+          "access_seq_reference": "RE_VAR_2"
+        }
+      },
+      "pattern": "RE_VAR_2; RE_VAR_3"
+    },
+    {
+      "name": "CHECK_PATH_TRAVERSAL",
+      "property_id": "CHECK_PATH_TRAVERSAL",
+      "description": "Test Path Traversal vulnerability by injecting directory traversal payloads",
+      "enabled": true,
+      "re_definitions": {
+        "RE_VAR_1": {
+          "type": "ANY_MESSAGE"
+        },
+        "RE_VAR_2": {
+          "type": "VALID_ACCESS_SEQ",
+          "target_msg_name": "RE_VAR_1"
+        },
+        "RE_VAR_3": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_1",
+          "msg_sender": {
+            "type": "VALID_MSG_SENDER"
+          },
+          "msg_attr": {
+            "type": "CHECK_PATH_TRAVERSAL"
+          },
+          "access_seq_reference": "RE_VAR_2"
+        }
+      },
+      "pattern": "RE_VAR_2; RE_VAR_3"
+    },
+    {
+      "name": "CHECK_UPLOAD",
+      "property_id": "CHECK_UPLOAD",
+      "description": "Test Unrestricted File Upload vulnerability by uploading malicious files",
+      "enabled": true,
+      "re_definitions": {
+        "RE_VAR_1": {
+          "type": "ANY_MESSAGE"
+        },
+        "RE_VAR_2": {
+          "type": "VALID_ACCESS_SEQ",
+          "target_msg_name": "RE_VAR_1"
+        },
+        "RE_VAR_3": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_1",
+          "msg_sender": {
+            "type": "VALID_MSG_SENDER"
+          },
+          "msg_attr": {
+            "type": "CHECK_UPLOAD"
+          },
+          "access_seq_reference": "RE_VAR_2"
+        }
+      },
+      "pattern": "RE_VAR_2; RE_VAR_3"
+    },
+    {
+      "name": "SET_INVALID",
+      "property_id": "SET_INVALID",
+      "description": "Test SSRF (Server-Side Request Forgery) vulnerability by injecting callback URLs",
+      "enabled": true,
+      "re_definitions": {
+        "RE_VAR_1": {
+          "type": "ANY_MESSAGE"
+        },
+        "RE_VAR_2": {
+          "type": "VALID_ACCESS_SEQ",
+          "target_msg_name": "RE_VAR_1"
+        },
+        "RE_VAR_3": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_1",
+          "msg_sender": {
+            "type": "VALID_MSG_SENDER"
+          },
+          "msg_attr": {
+            "type": "SET_INVALID"
+          },
+          "access_seq_reference": "RE_VAR_2"
+        }
+      },
+      "pattern": "RE_VAR_2; RE_VAR_3"
+    },
+    {
+      "name": "WRONG_SENDER_ATTRIBUTE",
+      "property_id": "WRONG_SENDER_ATTRIBUTE",
+      "description": "Test unauthorized access by sending request with client lacking required attributes",
+      "enabled": true,
+      "re_definitions": {
+        "RE_VAR_1": {
+          "type": "ANY_MESSAGE"
+        },
+        "RE_VAR_2": {
+          "type": "VALID_ACCESS_SEQ",
+          "target_msg_name": "RE_VAR_1",
+          "sender_set": 1
+        },
+        "RE_VAR_3": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_1",
+          "msg_sender": {
+            "type": "UNAUTHORIZED",
+            "sender_set": 1
+          },
+          "msg_attr": {
+            "type": "VALID_MSG_ATTR"
+          },
+          "access_seq_reference": "RE_VAR_2",
+          "resp": {
+            "status_code": "4XX"
+          }
+        }
+      },
+      "pattern": "RE_VAR_2; RE_VAR_3"
+    },
+    {
+      "name": "WRONG_SENDER_USER",
+      "property_id": "WRONG_SENDER_USER",
+      "description": "Test horizontal authorization by flipping client to horizontally mapped unauthorized client",
+      "enabled": true,
+      "re_definitions": {
+        "RE_VAR_1": {
+          "type": "ANY_MESSAGE"
+        },
+        "RE_VAR_2": {
+          "type": "VALID_ACCESS_SEQ",
+          "target_msg_name": "RE_VAR_1",
+          "sender_set": 1
+        },
+        "RE_VAR_3": {
+          "type": "VALID_ACCESS_SEQ",
+          "target_msg_name": "RE_VAR_1",
+          "sender_set": 2
+        },
+        "RE_VAR_4": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_1",
+          "msg_sender": {
+            "type": "HORIZONTALLY_UNAUTHORIZED"
+          },
+          "msg_attr": {
+            "type": "VALID_MSG_ATTR"
+          },
+          "access_seq_reference": "RE_VAR_2",
+          "resp": {
+            "status_code": "4XX"
+          }
+        },
+        "RE_VAR_5": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_1",
+          "msg_sender": {
+            "type": "HORIZONTALLY_UNAUTHORIZED"
+          },
+          "msg_attr": {
+            "type": "VALID_MSG_ATTR"
+          },
+          "access_seq_reference": "RE_VAR_3",
+          "resp": {
+            "status_code": "4XX"
+          }
+        }
+      },
+      "pattern": "RE_VAR_2; RE_VAR_3; RE_VAR_4; RE_VAR_5"
+    },
+    {
+      "name": "MANIPULATE_PRODCON",
+      "property_id": "MANIPULATE_PRODCON",
+      "description": "Test producer-consumer relationship by first enforcing then altering constraint to point to wrong producer",
+      "enabled": true,
+      "re_definitions": {
+        "RE_VAR_1": {
+          "type": "ANY_MESSAGE"
+        },
+        "RE_VAR_2": {
+          "type": "VALID_ACCESS_SEQ",
+          "target_msg_name": "RE_VAR_1"
+        },
+        "RE_VAR_3": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_1",
+          "msg_sender": {
+            "type": "VALID_MSG_SENDER"
+          },
+          "msg_attr": {
+            "type": "MANIPULATE_PRODCON"
+          },
+          "access_seq_reference": "RE_VAR_2",
+          "resp": {
+            "status_code": "4XX"
+          }
+        }
+      },
+      "pattern": "RE_VAR_2; RE_VAR_3"
+    },
+    {
+      "name": "ADD_EXTRA_FIELD",
+      "property_id": "ADD_EXTRA_FIELD",
+      "description": "Test adding extra producer field as constraint to check if API validates unexpected fields",
+      "enabled": true,
+      "re_definitions": {
+        "RE_VAR_1": {
+          "type": "ANY_MESSAGE"
+        },
+        "RE_VAR_2": {
+          "type": "VALID_ACCESS_SEQ",
+          "target_msg_name": "RE_VAR_1"
+        },
+        "RE_VAR_3": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_1",
+          "msg_sender": {
+            "type": "VALID_MSG_SENDER"
+          },
+          "msg_attr": {
+            "type": "ADD_EXTRA_FIELD"
+          },
+          "access_seq_reference": "RE_VAR_2"
+        }
+      },
+      "pattern": "RE_VAR_2; RE_VAR_3"
+    },
+    {
+      "name": "DELETE_EXTRA_FIELD",
+      "property_id": "DELETE_EXTRA_FIELD",
+      "description": "Test deleting mandatory field to check if API validates required fields",
+      "enabled": true,
+      "re_definitions": {
+        "RE_VAR_1": {
+          "type": "ANY_MESSAGE"
+        },
+        "RE_VAR_2": {
+          "type": "VALID_ACCESS_SEQ",
+          "target_msg_name": "RE_VAR_1"
+        },
+        "RE_VAR_3": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_1",
+          "msg_sender": {
+            "type": "VALID_MSG_SENDER"
+          },
+          "msg_attr": {
+            "type": "DELETE_EXTRA_FIELD"
+          },
+          "access_seq_reference": "RE_VAR_2"
+        }
+      },
+      "pattern": "RE_VAR_2; RE_VAR_3"
+    },
+    {
+      "name": "USE_AFTER_DELETE_READ",
+      "property_id": "USE_AFTER_DELETE_READ",
+      "description": "Test use-after-delete by deleting a resource then attempting to READ it (expecting 4XX)",
+      "enabled": true,
+      "re_definitions": {
+        "RE_VAR_1": {
+          "type": "ANY_MESSAGE"
+        },
+        "RE_VAR_2": {
+          "type": "CREATE",
+          "message_name": "RE_VAR_1",
+          "include_parent": true
+        },
+        "RE_VAR_3": {
+          "type": "DELETE",
+          "message_name": "RE_VAR_1",
+          "include_parent": true
+        },
+        "RE_VAR_4": {
+          "type": "READ",
+          "message_name": "RE_VAR_1",
+          "include_children": true
+        },
+        "RE_VAR_5": {
+          "type": "VALID_ACCESS_SEQ",
+          "target_msg_name": "RE_VAR_2"
+        },
+        "RE_VAR_6": {
+          "type": "VALID_ACCESS_SEQ",
+          "target_msg_name": "RE_VAR_3"
+        },
+        "RE_VAR_7": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_2",
+          "msg_sender": {
+            "type": "VALID_MSG_SENDER"
+          },
+          "msg_attr": {
+            "type": "VALID_MSG_ATTR"
+          },
+          "access_seq_reference": "RE_VAR_5"
+        },
+        "RE_VAR_8": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_3",
+          "msg_sender": {
+            "type": "VALID_MSG_SENDER"
+          },
+          "msg_attr": {
+            "type": "VALID_MSG_ATTR"
+          },
+          "access_seq_reference": "RE_VAR_6"
+        },
+        "RE_VAR_9": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_4",
+          "msg_sender": {
+            "type": "VALID_MSG_SENDER"
+          },
+          "msg_attr": {
+            "type": "VALID_MSG_ATTR"
+          },
+          "access_seq_reference": "RE_VAR_6",
+          "resp": {
+            "status_code": "4XX"
+          }
+        }
+      },
+      "pattern": "RE_VAR_5; RE_VAR_6; RE_VAR_8; RE_VAR_9"
+    },
+    {
+      "name": "USE_AFTER_DELETE_UPDATE",
+      "property_id": "USE_AFTER_DELETE_UPDATE",
+      "description": "Test use-after-delete by deleting a resource then attempting to UPDATE it (expecting 4XX)",
+      "enabled": true,
+      "re_definitions": {
+        "RE_VAR_1": {
+          "type": "ANY_MESSAGE"
+        },
+        "RE_VAR_2": {
+          "type": "CREATE",
+          "message_name": "RE_VAR_1",
+          "include_parent": true
+        },
+        "RE_VAR_3": {
+          "type": "DELETE",
+          "message_name": "RE_VAR_1",
+          "include_parent": true
+        },
+        "RE_VAR_4": {
+          "type": "UPDATE",
+          "message_name": "RE_VAR_1",
+          "include_children": true
+        },
+        "RE_VAR_5": {
+          "type": "VALID_ACCESS_SEQ",
+          "target_msg_name": "RE_VAR_2"
+        },
+        "RE_VAR_6": {
+          "type": "VALID_ACCESS_SEQ",
+          "target_msg_name": "RE_VAR_3"
+        },
+        "RE_VAR_7": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_2",
+          "msg_sender": {
+            "type": "VALID_MSG_SENDER"
+          },
+          "msg_attr": {
+            "type": "VALID_MSG_ATTR"
+          },
+          "access_seq_reference": "RE_VAR_5"
+        },
+        "RE_VAR_8": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_3",
+          "msg_sender": {
+            "type": "VALID_MSG_SENDER"
+          },
+          "msg_attr": {
+            "type": "VALID_MSG_ATTR"
+          },
+          "access_seq_reference": "RE_VAR_6"
+        },
+        "RE_VAR_9": {
+          "type": "SINGLE_MESSAGE",
+          "msg_name": "RE_VAR_4",
+          "msg_sender": {
+            "type": "VALID_MSG_SENDER"
+          },
+          "msg_attr": {
+            "type": "VALID_MSG_ATTR"
+          },
+          "access_seq_reference": "RE_VAR_6",
+          "resp": {
+            "status_code": "4XX"
+          }
+        }
+      },
+      "pattern": "RE_VAR_5; RE_VAR_6; RE_VAR_8; RE_VAR_9"
+    }
+  ]
+}
